@@ -1,0 +1,303 @@
+/* ═════════ Home: "From the principal's desk", the way into the bookstore ═════════
+   The same warm room as The Call above it. The book turns to face the reader
+   (BookFeatureMotion sets --ry/--rx on the book and --lit on the section). */
+
+.feature {
+  --lit: 1;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(96px, 16vh, 160px) var(--gutter) clamp(96px, 15vh, 150px);
+  background: var(--night);
+  color: var(--cream);
+  box-shadow: 0 0 0 3px var(--night); /* same sub-pixel bleed as the sections around it */
+}
+.feature__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+/* ── the book, lit on a plinth ── */
+.feature__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+  perspective: 1400px;
+}
+.feature__spot {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(760px, 120%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, var(--umber-glow) 0%, rgba(95, 54, 10, 0.16) 40%, transparent 68%);
+  opacity: calc(0.35 + var(--lit) * 0.65);
+  pointer-events: none;
+}
+.feature__book {
+  position: relative;
+  z-index: 1;
+  display: block;
+  transform-style: preserve-3d;
+}
+.feature .feature__3d {
+  --ry: -14deg;
+  --rx: 3deg;
+  filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+.feature__3d .book3d__sheen {
+  transition: transform 1.2s var(--ease-out);
+}
+.feature__book:hover .book3d__sheen {
+  transform: translateX(60%);
+}
+.feature__plinth {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: 300px;
+  height: 26px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+}
+
+/* ── the wax seal: a stamped invitation to the free sample ── */
+.seal {
+  position: absolute;
+  z-index: 2;
+  right: clamp(0px, 4%, 40px);
+  bottom: clamp(40px, 12%, 90px);
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  color: #f1d9a8;
+  text-decoration: none;
+  border-radius: 50%;
+  transition: transform 0.5s var(--ease-out);
+}
+.seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: seal-turn 28s linear infinite;
+}
+.seal text {
+  fill: currentColor;
+  font: 600 10px/1 var(--sans);
+}
+.seal__wax {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  /* a slightly uneven blob of wax, lit from the top left */
+  background: radial-gradient(circle at 34% 30%, #e0413f 0%, var(--seal) 42%, #7d0f14 100%);
+  box-shadow:
+    0 10px 24px -8px rgba(0, 0, 0, 0.7),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 2px 3px rgba(255, 180, 170, 0.35);
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+}
+.seal__emblem {
+  width: 28px;
+  height: 34px;
+  background: rgba(60, 4, 8, 0.55);
+  -webkit-mask: url(/brand/emblem.svg) center / contain no-repeat;
+  mask: url(/brand/emblem.svg) center / contain no-repeat;
+}
+.seal:hover {
+  transform: scale(1.06) rotate(-4deg);
+}
+.seal:focus-visible {
+  outline: 2px solid #f1d9a8;
+  outline-offset: 6px;
+}
+@keyframes seal-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── the copy ── */
+.feature__copy {
+  max-width: 520px;
+}
+.feature__title {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.feature__book-title {
+  margin: 28px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  color: #f1d9a8;
+}
+.feature__book-title a {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out);
+}
+.feature__book-title a:hover {
+  background-size: 100% 1px;
+}
+.feature__hook {
+  margin: 12px 0 0;
+  max-width: 44ch;
+  color: rgba(233, 225, 206, 0.78);
+}
+.feature__facts {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feature__facts li {
+  padding: 7px 12px;
+  border: 1px solid rgba(241, 217, 168, 0.22);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(233, 225, 206, 0.85);
+}
+.feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 34px;
+}
+.feature__buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--bronze-lt);
+}
+.feature__price {
+  color: #f1d9a8;
+  font-variant-numeric: tabular-nums;
+}
+.feature__buy svg {
+  transition: transform 0.35s var(--ease-out);
+}
+.feature__buy:hover svg {
+  transform: translateX(4px);
+}
+.feature__all {
+  display: inline-block;
+  margin-top: 30px;
+  color: rgba(233, 225, 206, 0.75);
+}
+
+/* ── hero: a quiet "new book" line under "Explore the practice" ── */
+.hero__book {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 26px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid rgba(233, 225, 206, 0.16);
+  border-radius: 999px;
+  background: rgba(11, 19, 34, 0.42);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.hero__book-tag {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--seal);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hero__book-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+}
+.hero__book svg {
+  flex: none;
+  transition: transform 0.35s var(--ease-out);
+}
+.hero__book:hover {
+  border-color: rgba(241, 217, 168, 0.45);
+  background: rgba(11, 19, 34, 0.6);
+}
+.hero__book:hover svg {
+  transform: translateX(3px);
+}
+
+/* ── phones and tablets ── */
+@media (max-width: 860px) {
+  .feature__inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .feature__stage {
+    min-height: 420px;
+  }
+  .feature .feature__3d {
+    --bw: 210px !important;
+  }
+  .seal {
+    width: 104px;
+    height: 104px;
+    right: 2%;
+    bottom: 36px;
+  }
+  .seal__wax {
+    width: 52px;
+    height: 52px;
+  }
+  .seal__emblem {
+    width: 22px;
+    height: 27px;
+  }
+  .feature__plinth {
+    width: 240px;
+    bottom: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal svg {
+    animation: none;
+  }
+}

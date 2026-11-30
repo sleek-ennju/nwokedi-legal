@@ -11,7 +11,7 @@ import "../books.css";
 
 export const metadata: Metadata = {
   title: "Books",
-  description: `Practical guides on intellectual property, creative deals and property by ${site.principal.name || site.name}. Read a sample, buy, and receive your copy by email instantly.`,
+  description: `Practical guides on intellectual property, creative deals and property by ${site.principal.name || site.name}. Read a free sample, buy, and download your copy instantly.`,
   alternates: { canonical: "/books" },
   openGraph: { url: "/books", title: `Books · ${site.name}` },
 };
@@ -46,6 +46,9 @@ export default async function BooksPage() {
             Practical guides on intellectual property, creative deals and property — written to be used, not shelved. Read
             a sample, then download your copy the moment you&rsquo;ve paid.
           </p>
+          <p className="store__hint">
+            <span aria-hidden="true">↓</span> Choose a book to look inside, read a free sample and buy.
+          </p>
         </header>
 
         <section className="shelf" aria-label="All books">
@@ -67,7 +70,15 @@ export default async function BooksPage() {
                     <p className="shelf__price">
                       {formatPrice(b.price.NGN, "NGN")}
                       {b.price.USD ? <span> · {formatPrice(b.price.USD, "USD")}</span> : null}
+                      {b.sample.length > 0 && <span className="shelf__free"> · Free sample inside</span>}
                     </p>
+                    {/* the whole card is the link; this makes that obvious, on touch screens too */}
+                    <span className="shelf__cta">
+                      See the book
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
+                        <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
                   </div>
                 </Link>
               </li>

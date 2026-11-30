@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Book } from "@/lib/books/types";
 import { coverTheme, titleScale } from "@/lib/books/cover";
+import "@/app/book3d.css";
 
 type Props = {
   book: Book;

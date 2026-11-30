@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import Principal from "@/components/Principal";
 import TheCall from "@/components/TheCall";
+import BookFeature, { HeroBookLink } from "@/components/books/BookFeature";
 import Image from "next/image";
 import consultPortrait from "@/assets/photos/consult-portrait.jpg";
 import { practices, site } from "@/lib/site";
@@ -37,6 +38,7 @@ export default function Home() {
             <a className="textlink" href="#practice">
               Explore the practice <span aria-hidden="true">↓</span>
             </a>
+            <HeroBookLink />
           </div>
         </section>
 
@@ -71,6 +73,10 @@ export default function Home() {
 
         {/* THE CALL — a scroll-scrubbed robing sequence */}
         <TheCall />
+
+        {/* FROM THE PRINCIPAL'S DESK — the way into the bookstore. Rendered in place
+            (cached book data), not streamed: the scroll story measures the page once */}
+        <BookFeature />
 
         {/* WHAT ARE YOU PROTECTING? */}
         <section className="protect" id="protect" data-theme="light" data-cover>

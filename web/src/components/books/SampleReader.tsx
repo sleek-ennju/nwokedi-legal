@@ -38,6 +38,23 @@ export default function SampleReader({ slug, title, pages, buyLabel, onBuy, disa
     [last, step]
   );
 
+  // arriving from "Read a free sample" on the home page (?sample=1): open it straight away,
+  // then tidy the address so a refresh or a shared link doesn't reopen it
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.get("sample") !== "1") return;
+    url.searchParams.delete("sample");
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    if (!pages.length) return;
+    const id = requestAnimationFrame(() => {
+      setSpread(matchMedia("(min-width: 900px)").matches);
+      setI(0);
+      dialog.current?.showModal();
+      track("sample_open", { slug });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [pages.length, slug]);
+
   // depth tracking: how far into the sample each reader gets
   useEffect(() => {
     if (!dialog.current?.open) return;
