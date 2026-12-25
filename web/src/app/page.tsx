@@ -23,9 +23,6 @@ export default function Home() {
         {/* HERO — the h1 is static HTML and paints immediately (it is the LCP element) */}
         <section className="hero" id="top">
           <div className="hero__copy">
-            <p className="eyebrow fade-in">
-              {site.tagline} · Est. {site.founded}
-            </p>
             <h1 className="display">
               Protecting talent, <em className="lit">securing legacies.</em>
             </h1>
@@ -52,7 +49,7 @@ export default function Home() {
               {practices.map((p, i) => (
                 <article className={`chapter${i === 0 ? " is-active" : ""}`} id={p.id} key={p.id}>
                   <p className="eyebrow">
-                    <b>{String(i + 1).padStart(2, "0")}</b> / 04 · Practice
+                    <b>{String(i + 1).padStart(2, "0")}</b> / 04
                   </p>
                   <h2>{p.name}</h2>
                   <p className="chapter__tag">{p.tag}</p>
@@ -81,9 +78,8 @@ export default function Home() {
         {/* WHAT ARE YOU PROTECTING? */}
         <section className="protect" id="protect" data-theme="light" data-cover>
           <div className="protect__inner">
-            <p className="eyebrow eyebrow--ink">Find your counsel</p>
             <h2 className="protect__title">
-              What are you <em>protecting?</em>
+              What are you protecting?
             </h2>
             {/* Suspense boundaries let React hydrate below-the-fold islands in separate, short tasks */}
             <Suspense fallback={null}>
@@ -95,9 +91,8 @@ export default function Home() {
         {/* BOOKEND — the shield returns */}
         <section className="bookend" aria-labelledby="bookend-title">
           <div className="bookend__inner">
-            <p className="eyebrow">Consultation</p>
             <h2 className="display display--sm" id="bookend-title">
-              Bring it <em className="lit">to light.</em>
+              Bring it to light.
             </h2>
             <p className="bookend__body">Tell us what you&apos;re building, signing or defending.</p>
             <a className="button" href="#consult">
@@ -122,9 +117,8 @@ export default function Home() {
                   />
                 </div>
               </figure>
-              <p className="eyebrow eyebrow--ink">Request a consultation</p>
               <h2 className="consult__title" id="consult-title">
-                Tell us <em>what you need.</em>
+                Tell us what you need.
               </h2>
               <p>
                 A few lines are enough. We&apos;ll come back to you with next steps and, where it helps, a time to speak.

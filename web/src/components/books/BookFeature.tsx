@@ -55,11 +55,8 @@ export default async function BookFeature() {
         </div>
 
         <div className="feature__copy">
-          <p className="eyebrow">
-            From the principal&rsquo;s desk · {onSale ? "Now available" : "Coming soon"}
-          </p>
           <h2 className="feature__title" id="feature-title">
-            Her counsel, <em className="lit">in your hands.</em>
+            Her counsel, in your hands.
           </h2>
           <p className="feature__book-title">
             <a href={href}>{book.title}</a>

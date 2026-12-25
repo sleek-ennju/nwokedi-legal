@@ -28,7 +28,6 @@ export default function ProtectPicker() {
         {practice && option ? (
           <div className="answer__card" key={picked}>
             <div>
-              <p className="eyebrow eyebrow--ink">For {option.label.toLowerCase()}</p>
               <h3>{practice.name}</h3>
               <p>{practice.short}</p>
             </div>

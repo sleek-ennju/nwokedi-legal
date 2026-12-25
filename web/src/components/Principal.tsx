@@ -18,7 +18,6 @@ export default function Principal() {
       </Suspense>
       <div className="principal__inner">
         <div className="principal__copy">
-          <p className="eyebrow">The Principal</p>
           <h2 className="principal__title" id="principal-title">
             {name}
           </h2>

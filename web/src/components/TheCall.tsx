@@ -58,7 +58,7 @@ export default function TheCall() {
             <span className="call__count">
               <b>01</b>
             </span>{" "}
-            / 03 · The Call
+            / 03
           </p>
           <h2 className="sr-only" id="call-title">
             The call to the Bar

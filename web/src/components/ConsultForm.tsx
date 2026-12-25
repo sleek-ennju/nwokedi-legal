@@ -38,7 +38,6 @@ export default function ConsultForm() {
   if (state.status === "ok") {
     return (
       <div className="consult__done" role="status">
-        <p className="eyebrow eyebrow--ink">Received</p>
         <h3>Thank you — your request is with us.</h3>
         <p>We&apos;ll reply to the email you gave us. If it&apos;s urgent, say so in a follow-up and we&apos;ll prioritise it.</p>
       </div>
