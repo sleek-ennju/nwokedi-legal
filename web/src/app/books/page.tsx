@@ -1,5 +1,5 @@
+ 
 import type { Metadata } from "next";
-import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Book3D from "@/components/books/Book3D";
@@ -55,7 +55,7 @@ export default async function BooksPage() {
           <ul className="shelf__row">
             {books.map((b) => (
               <li className="shelf__item" key={b.slug}>
-                <Link href={`/books/${b.slug}`} className="shelf__link">
+                <a href={`/books/${b.slug}`} className="shelf__link">
                   <div className="shelf__stage">
                     <Book3D book={b} width={210} />
                     <span className="shelf__shadow" aria-hidden />
@@ -80,7 +80,7 @@ export default async function BooksPage() {
                       </svg>
                     </span>
                   </div>
-                </Link>
+                </a>
               </li>
             ))}
             <li className="shelf__item shelf__item--soon" aria-label="More titles in preparation">

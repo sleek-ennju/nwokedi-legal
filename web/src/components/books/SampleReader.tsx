@@ -106,7 +106,6 @@ export default function SampleReader({ slug, title, pages, buyLabel, onBuy, disa
               onBuy();
             }}
           >
-            <span className="seal-dot" />
             {buyLabel}
           </button>
         </div>

@@ -32,7 +32,6 @@ export default function ProtectPicker() {
               <p>{practice.short}</p>
             </div>
             <a className="button button--ink" href={`#${practice.id}`} onClick={go}>
-              <span className="seal-dot" />
               See how we help
             </a>
           </div>

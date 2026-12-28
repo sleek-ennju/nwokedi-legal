@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   Deliberate full-document links: the page transition (app/transition.css) is cross-document. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -42,14 +43,13 @@ export default function InvalidDownload({ searchParams }: PageProps<"/download/i
             <Reason searchParams={searchParams} />
           </Suspense>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full load into the home page (WebGL boot) */}
+            { }
             <a className="button button--ink" href="/#consult">
-              <span className="seal-dot" />
               Contact {site.name}
             </a>
-            <Link className="button button--ghost" href="/books">
+            <a className="button button--ghost" href="/books">
               Back to the books
-            </Link>
+            </a>
           </div>
         </div>
       </main>

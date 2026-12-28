@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   Deliberate full-document links: the page transition (app/transition.css) is cross-document. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ArticleCover from "@/components/articles/ArticleCover";
@@ -72,9 +73,9 @@ export default async function ArticlesPage() {
             <h2>The first articles are being written.</h2>
             <p>In the meantime, the book is a good place to start, or bring your question straight to us.</p>
             <div className="art-empty__actions">
-              <Link className="button button--ink" href="/books">
+              <a className="button button--ink" href="/books">
                 Read the book
-              </Link>
+              </a>
               <a className="art-link" href="/#consult">
                 Request a consultation →
               </a>
@@ -82,7 +83,7 @@ export default async function ArticlesPage() {
           </section>
         ) : (
           <>
-            <Link href={`/articles/${featured.slug}`} className={`art-feature${featured.cover_url ? " art-feature--image" : ""}`}>
+            <a href={`/articles/${featured.slug}`} className={`art-feature${featured.cover_url ? " art-feature--image" : ""}`}>
               <div className="art-feature__visual">
                 {featured.cover_url ? (
                   // eslint-disable-next-line @next/next/no-img-element -- cover from our media bucket
@@ -97,7 +98,7 @@ export default async function ArticlesPage() {
                 {featured.excerpt && <p>{featured.excerpt}</p>}
                 <span className="art-link">Read the article →</span>
               </div>
-            </Link>
+            </a>
 
             {rest.length > 0 && (
               <section className="art-list" aria-label="More articles">
@@ -105,11 +106,11 @@ export default async function ArticlesPage() {
                 <ul id="art-list">
                   {rest.map((a) => (
                     <li key={a.slug} data-practice={a.practice}>
-                      <Link href={`/articles/${a.slug}`} className="art-row">
+                      <a href={`/articles/${a.slug}`} className="art-row">
                         <Meta a={a} />
                         <h3>{a.title}</h3>
                         {a.excerpt && <p>{a.excerpt}</p>}
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>

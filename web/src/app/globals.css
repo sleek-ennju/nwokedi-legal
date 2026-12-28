@@ -219,6 +219,8 @@ a {
 .nav--ink .nav__cta {
   border-color: rgba(22, 37, 61, 0.2);
   background: rgba(255, 255, 255, 0.35);
+  --btn-fill: var(--navy);
+  --btn-fill-text: var(--cream);
 }
 .nav--scrolled .nav__cta {
   -webkit-backdrop-filter: none;
@@ -298,13 +300,8 @@ a {
   border-radius: 999px;
   opacity: 1 !important;
   background: rgba(11, 19, 34, 0.5);
-}
-.seal-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--seal);
-  box-shadow: 0 0 0 4px rgba(198, 28, 35, 0.18);
+  --btn-fill: var(--cream);
+  --btn-fill-text: var(--navy);
 }
 @media (max-width: 760px) {
   .nav__links a:not(.nav__cta):not([href="/books"]):not([href="/articles"]) {
@@ -669,8 +666,10 @@ a:focus-visible {
   color: rgba(22, 37, 61, 0.78);
 }
 .button.button--ink {
-  background: var(--navy);
-  color: var(--cream);
+  --btn: var(--navy);
+  --btn-text: var(--cream);
+  --btn-fill: var(--cream);
+  --btn-fill-text: var(--navy);
 }
 .button:disabled {
   opacity: 0.6;
@@ -699,26 +698,23 @@ a:focus-visible {
   color: rgba(233, 225, 206, 0.78);
 }
 .button {
+  --btn: var(--cream);
+  --btn-text: var(--navy);
+  --btn-fill: var(--navy);
+  --btn-fill-text: var(--cream);
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 18px 26px;
+  padding: 17px 25px;
+  border: 1px solid var(--btn-edge, var(--btn));
   border-radius: 999px;
-  background: var(--cream);
-  color: var(--navy);
+  background: var(--btn);
+  color: var(--btn-text);
   font: 500 14px/1 var(--sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 0;
   cursor: pointer;
-  transition: transform 0.35s var(--ease-out);
-}
-.button:hover {
-  transform: translateY(-2px);
-}
-.button:active {
-  transform: scale(0.97);
 }
 
 /* Entrances are pure CSS so they never wait on JavaScript.
@@ -903,41 +899,43 @@ a:focus-visible {
 }
 
 /* ───────── Hover craft: subtle, tactile, never loud ───────── */
+/* The shield comes down: her crest's point leads a fill into the button, and the
+   button's own colour stays on as its edge. The same shape opens between pages
+   (transition.css). Pressing works on touch too. */
 .button,
 .nav__cta {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), background-color 0.3s;
+  transition: color 0.2s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .button::after,
 .nav__cta::after {
-  /* a soft sheen that crosses the pill once on hover */
   content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 30%, rgba(255, 236, 200, 0.28) 48%, transparent 66%);
-  transform: translateX(-120%);
+  inset: 0 -1px auto;
+  height: 190%;
+  background: var(--btn-fill);
+  clip-path: polygon(0 0, 100% 0, 100% 56%, 50% 100%, 0 56%);
+  transform: translateY(-101%);
+  transition: transform 0.34s cubic-bezier(0.23, 1, 0.32, 1);
   pointer-events: none;
 }
-.button:hover::after,
-.nav__cta:hover::after {
-  transform: translateX(120%);
-  transition: transform 0.9s var(--ease-out);
+.button:active:not(:disabled),
+.nav__cta:active {
+  transform: scale(0.97);
 }
-.button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -14px rgba(11, 19, 34, 0.55);
-}
-.seal-dot {
-  transition: box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out);
-}
-.button:hover .seal-dot,
-.nav__cta:hover .seal-dot,
-.chip:hover .seal-dot {
-  transform: scale(1.15);
-  box-shadow: 0 0 0 5px rgba(198, 28, 35, 0.2), 0 0 14px 2px rgba(237, 175, 36, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled),
+  .nav__cta:hover {
+    color: var(--btn-fill-text);
+  }
+  .button:hover:not(:disabled)::after,
+  .nav__cta:hover::after {
+    transform: none;
+    transition-duration: 0.42s;
+  }
 }
 .textlink {
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
@@ -966,11 +964,20 @@ a:focus-visible {
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  /* keep the colour change, drop the movement */
   .button::after,
   .nav__cta::after {
-    display: none;
+    opacity: 0;
+    transform: none;
+    clip-path: none;
+    transition: opacity 0.2s ease;
   }
-  .button:hover {
+  .button:hover:not(:disabled)::after,
+  .nav__cta:hover::after {
+    opacity: 1;
+  }
+  .button:active:not(:disabled),
+  .nav__cta:active {
     transform: none;
   }
 }

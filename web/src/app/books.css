@@ -467,13 +467,9 @@
   gap: 12px;
   margin-top: 22px;
 }
-.button--ghost {
-  background: transparent;
-  color: var(--navy);
-  box-shadow: inset 0 0 0 1px rgba(22, 37, 61, 0.28);
-}
-.button--ghost:hover {
-  box-shadow: inset 0 0 0 1px var(--navy), 0 14px 30px -18px rgba(11, 19, 34, 0.45);
+.button.button--ghost {
+  --btn: transparent;
+  --btn-edge: rgba(22, 37, 61, 0.28);
 }
 .buy__note {
   margin: 16px 0 0;

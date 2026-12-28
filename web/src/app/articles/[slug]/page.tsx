@@ -1,6 +1,7 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   Deliberate full-document links: the page transition (app/transition.css) is cross-document. */
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
@@ -108,7 +109,7 @@ async function ArticleContent({ params }: { params: PageProps<"/articles/[slug]"
       <article>
         <header className="art__head">
           <nav className="art__crumbs" aria-label="Breadcrumb">
-            <Link href="/articles">Articles</Link>
+            <a href="/articles">Articles</a>
             <span aria-hidden="true">/</span>
             <span>{a.practiceName}</span>
           </nav>
@@ -165,9 +166,9 @@ async function ArticleContent({ params }: { params: PageProps<"/articles/[slug]"
                   <p>
                     <em>{book.title}</em>: {book.hook}
                   </p>
-                  <Link className="art-link art-link--cream" href={`/books/${book.slug}`}>
+                  <a className="art-link art-link--cream" href={`/books/${book.slug}`}>
                     Read a free sample →
-                  </Link>
+                  </a>
                 </div>
               )}
             </section>
@@ -192,13 +193,13 @@ async function ArticleContent({ params }: { params: PageProps<"/articles/[slug]"
           <ul>
             {related.map((r) => (
               <li key={r.slug}>
-                <Link href={`/articles/${r.slug}`} className="art-row">
+                <a href={`/articles/${r.slug}`} className="art-row">
                   <p className="art-meta">
                     <span>{r.practiceName}</span>
                     <span>{r.minutes} min read</span>
                   </p>
                   <h3>{r.title}</h3>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

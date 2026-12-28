@@ -286,7 +286,8 @@
   position: absolute;
   left: var(--gutter);
   bottom: clamp(36px, 8vh, 72px);
-  max-width: 400px;
+  /* the space left of the portrait in front (its half-width is 0.4 × its height) */
+  width: clamp(230px, calc(50vw - var(--gutter) - min(72svh, 760px) * 0.4 - 28px), 400px);
   z-index: 200;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
 }
@@ -396,7 +397,7 @@
     bottom: auto;
     grid-row: 2;
     padding: 0 var(--gutter) 40px;
-    max-width: none;
+    width: auto;
   }
   .call__beats {
     min-height: 128px;

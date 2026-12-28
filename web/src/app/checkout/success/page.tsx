@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   Deliberate full-document links: the page transition (app/transition.css) is cross-document. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -80,10 +81,9 @@ async function Result({ searchParams }: { searchParams: PageProps<"/checkout/suc
         <h1 className="done__title">Nothing was charged.</h1>
         <p className="done__body">The payment didn&apos;t go through. You can try again whenever you&apos;re ready.</p>
         {book && (
-          <Link className="button button--ink" href={`/books/${book.slug}`}>
-            <span className="seal-dot" />
+          <a className="button button--ink" href={`/books/${book.slug}`}>
             Back to {book.title}
-          </Link>
+          </a>
         )}
       </div>
     );
@@ -146,9 +146,9 @@ async function Result({ searchParams }: { searchParams: PageProps<"/checkout/suc
         </>
       )}
       {ref && <p className="done__ref">Reference: {ref}</p>}
-      <Link className="button button--ghost" href="/books">
+      <a className="button button--ghost" href="/books">
         Back to the books
-      </Link>
+      </a>
     </div>
   );
 }

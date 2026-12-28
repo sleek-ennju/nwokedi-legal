@@ -1,0 +1,136 @@
+/* ═════════ Page transition: "through the shield" ═════════
+   The site's device is bringing to light, so moving between pages passes through
+   her own crest: the lights go down on the page you're leaving, the shield's
+   outline is lit in lamplight at the centre, and it opens until you're through it.
+
+     0 – 90ms    the shield appears, small and lit
+     0 – 680ms   it opens from a 9vmin half-width to just past every corner (52vmax)
+     0 – 320ms   the old page dims to 38% (never moves)
+     header      each page keeps its own, in the same place, so it reads as still
+
+   Pure CSS: cross-document view transitions. Every public link is a full page
+   load, so one rule covers them all, browser back and forward included.
+   Browsers without support, and people who ask for less motion, get a plain load.
+
+   The outline is the crest's own geometry (public/brand/emblem.svg). In units of
+   its half-width: sides run to 0.98 below centre, the point to 1.6. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* nothing to see on the page itself: only its snapshot is drawn, as the lit edge */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  view-transition-name: shield-edge;
+}
+
+::view-transition {
+  background: #0b0705;
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 680ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+::view-transition-old(root) {
+  animation-name: lights-down;
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+::view-transition-new(root) {
+  animation-name: shield-open, shield-lit;
+  animation-duration: 680ms, 90ms;
+}
+
+::view-transition-group(shield-edge) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  background: linear-gradient(200deg, #fff3d6, #f1c46a 45%, #edaf24);
+  animation: shield-edge 680ms cubic-bezier(0.65, 0, 0.35, 1) both, shield-lit 90ms linear both;
+}
+::view-transition-image-pair(shield-edge) {
+  display: none;
+}
+
+@keyframes lights-down {
+  to {
+    filter: brightness(0.38);
+  }
+}
+@keyframes shield-lit {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes shield-open {
+  from {
+    clip-path: polygon(
+      calc(50% - 9vmin) calc(50% - 9vmin),
+      calc(50% + 9vmin) calc(50% - 9vmin),
+      calc(50% + 9vmin) calc(50% + 8.8vmin),
+      50% calc(50% + 14.4vmin),
+      calc(50% - 9vmin) calc(50% + 8.8vmin)
+    );
+  }
+  to {
+    clip-path: polygon(
+      calc(50% - 52vmax) calc(50% - 52vmax),
+      calc(50% + 52vmax) calc(50% - 52vmax),
+      calc(50% + 52vmax) calc(50% + 51vmax),
+      50% calc(50% + 83.2vmax),
+      calc(50% - 52vmax) calc(50% + 51vmax)
+    );
+  }
+}
+/* the same outline as a ring (outer path, then the inner one), 3px wide throughout */
+@keyframes shield-edge {
+  from {
+    clip-path: polygon(
+      evenodd,
+      calc(50% - 9vmin - 3px) calc(50% - 9vmin - 3px),
+      calc(50% + 9vmin + 3px) calc(50% - 9vmin - 3px),
+      calc(50% + 9vmin + 3px) calc(50% + 8.8vmin + 2px),
+      50% calc(50% + 14.4vmin + 4px),
+      calc(50% - 9vmin - 3px) calc(50% + 8.8vmin + 2px),
+      calc(50% - 9vmin - 3px) calc(50% - 9vmin - 3px),
+      calc(50% - 9vmin) calc(50% - 9vmin),
+      calc(50% + 9vmin) calc(50% - 9vmin),
+      calc(50% + 9vmin) calc(50% + 8.8vmin),
+      50% calc(50% + 14.4vmin),
+      calc(50% - 9vmin) calc(50% + 8.8vmin),
+      calc(50% - 9vmin) calc(50% - 9vmin)
+    );
+  }
+  to {
+    clip-path: polygon(
+      evenodd,
+      calc(50% - 52vmax - 3px) calc(50% - 52vmax - 3px),
+      calc(50% + 52vmax + 3px) calc(50% - 52vmax - 3px),
+      calc(50% + 52vmax + 3px) calc(50% + 51vmax + 2px),
+      50% calc(50% + 83.2vmax + 4px),
+      calc(50% - 52vmax - 3px) calc(50% + 51vmax + 2px),
+      calc(50% - 52vmax - 3px) calc(50% - 52vmax - 3px),
+      calc(50% - 52vmax) calc(50% - 52vmax),
+      calc(50% + 52vmax) calc(50% - 52vmax),
+      calc(50% + 52vmax) calc(50% + 51vmax),
+      50% calc(50% + 83.2vmax),
+      calc(50% - 52vmax) calc(50% + 51vmax),
+      calc(50% - 52vmax) calc(50% - 52vmax)
+    );
+  }
+}

@@ -69,7 +69,6 @@ export default async function BookFeature() {
           </ul>
           <div className="feature__actions">
             <a className="button" href={sampleHref}>
-              <span className="seal-dot" />
               {book.sample.length ? "Read a free sample" : "See the book"}
             </a>
             <a className="feature__buy" href={href}>

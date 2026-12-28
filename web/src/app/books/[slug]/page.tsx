@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   Deliberate full-document links: the page transition (app/transition.css) is cross-document. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
@@ -90,7 +91,7 @@ async function BookContent({ params }: { params: PageProps<"/books/[slug]">["par
 
       <main className="title-page">
         <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/books">Books</Link>
+          <a href="/books">Books</a>
           <span aria-hidden>/</span>
           <span aria-current="page">{book.title}</span>
         </nav>

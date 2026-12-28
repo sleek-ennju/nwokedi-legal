@@ -96,7 +96,6 @@ export default function Home() {
             </h2>
             <p className="bookend__body">Tell us what you&apos;re building, signing or defending.</p>
             <a className="button" href="#consult">
-              <span className="seal-dot" />
               Start a consultation
             </a>
           </div>

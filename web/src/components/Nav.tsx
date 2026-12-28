@@ -3,6 +3,7 @@
    timeline once per document, so entering/leaving it must be a real page load. */
 import { site } from "@/lib/site";
 import NavGlass from "./NavGlass";
+import "@/app/transition.css";
 
 type Props = {
   /** "light" = navy ink on a cream page (store pages); "dark" = cream on the dark stage */
@@ -10,11 +11,18 @@ type Props = {
   current?: "books" | "articles";
 };
 
+/** Hovering a link fetches that page early (Chrome, Edge), so full page loads still feel instant.
+ *  Prefetch only: nothing runs, so it never counts as a visit in the store analytics. */
+const PREFETCH = JSON.stringify({
+  prefetch: [{ where: { href_matches: ["/books", "/books/*", "/articles", "/articles/*"] }, eagerness: "moderate" }],
+});
+
 /** Primary navigation, shared by every page. Links are absolute ("/#…") so they work from anywhere. */
 export default function Nav({ theme = "dark", current }: Props) {
   return (
     <header className={`nav${theme === "light" ? " nav--ink nav--fixed-ink" : ""}`}>
       <NavGlass />
+      <script type="speculationrules" dangerouslySetInnerHTML={{ __html: PREFETCH }} />
       <a className="nav__brand" href="/#top" aria-label={`${site.name}, home`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny SVG logo */}
         <img className="logo-cream" src="/brand/lockup.svg" alt={site.name} width="190" height="33" />
@@ -31,7 +39,6 @@ export default function Nav({ theme = "dark", current }: Props) {
           Articles
         </a>
         <a href="/#consult" className="nav__cta">
-          <span className="seal-dot" />
           Consultation
         </a>
       </nav>

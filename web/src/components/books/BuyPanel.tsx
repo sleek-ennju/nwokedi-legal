@@ -136,7 +136,6 @@ export default function BuyPanel({ book, available }: Props) {
 
       <div className="buy__actions">
         <button type="button" className="button button--ink" onClick={openSheet} disabled={!available}>
-          <span className="seal-dot" />
           {label}
         </button>
         <SampleReader slug={slug} title={title} pages={book.sample} buyLabel={label} onBuy={openSheet} disabled={!available} />

@@ -105,7 +105,6 @@ export default function ConsultForm() {
 
       <div className="consult__submit field--wide">
         <button className="button button--ink" type="submit" disabled={pending}>
-          <span className="seal-dot" />
           {pending ? "Sending…" : "Request a consultation"}
         </button>
         <p className="consult__note">
